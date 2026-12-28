@@ -1,7 +1,8 @@
 import React from 'react';
-import { Search, Pencil, Trash2, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Search, Pencil, Trash2 } from 'lucide-react';
 import { ProofThumbnail } from '../features/payment-proof';
 import { formatRupiah, formatDateID } from '../utils/formatters';
+import Pagination from './Pagination';
 
 export default function TransactionTable({
   transactions,
@@ -157,56 +158,16 @@ export default function TransactionTable({
         </>
       )}
 
-      {totalItems > 0 && (
-        <div className="pagination-bar">
-          <div className="pagination-info">
-            <span>
-              Menampilkan <strong>{startItem}–{endItem}</strong> dari{' '}
-              <strong>{totalItems}</strong> transaksi
-            </span>
-            <select
-              className="per-page-select"
-              value={itemsPerPage}
-              onChange={(e) => onItemsPerPageChange(Number(e.target.value))}
-            >
-              <option value={5}>5 / hal</option>
-              <option value={8}>8 / hal</option>
-              <option value={12}>12 / hal</option>
-            </select>
-          </div>
-
-          <div className="pagination-controls">
-            <button
-              type="button"
-              className="page-btn"
-              disabled={safePage === 1}
-              onClick={() => onPageChange(Math.max(1, safePage - 1))}
-              aria-label="Halaman sebelumnya"
-            >
-              <ChevronLeft size={16} />
-            </button>
-            {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
-              <button
-                key={page}
-                type="button"
-                className={`page-btn ${page === safePage ? 'active' : ''}`}
-                onClick={() => onPageChange(page)}
-              >
-                {page}
-              </button>
-            ))}
-            <button
-              type="button"
-              className="page-btn"
-              disabled={safePage === totalPages}
-              onClick={() => onPageChange(Math.min(totalPages, safePage + 1))}
-              aria-label="Halaman berikutnya"
-            >
-              <ChevronRight size={16} />
-            </button>
-          </div>
-        </div>
-      )}
+      <Pagination
+        startItem={startItem}
+        endItem={endItem}
+        totalItems={totalItems}
+        safePage={safePage}
+        totalPages={totalPages}
+        itemsPerPage={itemsPerPage}
+        onPageChange={onPageChange}
+        onItemsPerPageChange={onItemsPerPageChange}
+      />
     </section>
   );
 }

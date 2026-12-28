@@ -1,5 +1,6 @@
 import React from 'react';
 import { Search, Filter, Tag, ArrowUpDown, X } from 'lucide-react';
+import { SORT_OPTIONS } from '../constants/transactionOptions';
 
 export default function TransactionToolbar({
   searchQuery,
@@ -76,12 +77,11 @@ export default function TransactionToolbar({
             value={sortBy}
             onChange={(e) => onSortByChange(e.target.value)}
           >
-            <option value="date-desc">Tanggal Terbaru</option>
-            <option value="date-asc">Tanggal Terlama</option>
-            <option value="amount-desc">Nominal Tertinggi</option>
-            <option value="amount-asc">Nominal Terendah</option>
-            <option value="title-asc">Judul (A – Z)</option>
-            <option value="title-desc">Judul (Z – A)</option>
+            {SORT_OPTIONS.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
           </select>
         </div>
       </div>
